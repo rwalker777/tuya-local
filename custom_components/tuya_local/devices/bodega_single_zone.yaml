@@ -1,0 +1,123 @@
+name: Wine fridge
+products:
+  - id: njunzbbmulpfs4vq
+    manufacturer: Bodega
+    model: Single zone wine fridge
+entities:
+  - entity: climate
+    icon: "mdi:fridge-wine"
+    dps:
+      - id: 1
+        type: boolean
+        name: hvac_mode
+        mapping:
+          - dps_val: true
+            value: "cool"
+          - dps_val: false
+            value: "off"
+      - id: 2
+        type: integer
+        name: temperature
+        range:
+          min: 5
+          max: 20
+        mapping:
+          - constraint: temperature_unit
+            conditions:
+              - dps_val: "F"
+                value_redirect: temp_set_f
+                range:
+                  min: 41
+                  max: 68
+              - dps_val: "f"
+                value_redirect: temp_set_f
+                range:
+                  min: 41
+                  max: 68
+      - id: 6
+        type: integer
+        name: current_temperature
+        mapping:
+          - constraint: temperature_unit
+            conditions:
+              - dps_val: "F"
+                value_redirect: current_temperature_f
+              - dps_val: "f"
+                value_redirect: current_temperature_f
+      - id: 104
+        type: integer
+        hidden: true
+        name: temp_set_f
+        range:
+          min: 41
+          max: 68
+      - id: 107
+        type: integer
+        hidden: true
+        name: current_temperature_f
+      - id: 108
+        type: string
+        name: temperature_unit
+        mapping:
+          - dps_val: "C"
+            value: C
+          - dps_val: "c"
+            value: C
+            hidden: true
+          - dps_val: "F"
+            value: F
+          - dps_val: "f"
+            value: F
+            hidden: true
+  - entity: select
+    name: Temperature unit
+    icon: "mdi:temperature-fahrenheit"
+    category: config
+    dps:
+      - id: 108
+        type: string
+        name: option
+        mapping:
+          - dps_val: "C"
+            value: Celsius
+          - dps_val: "F"
+            value: Fahrenheit
+  - entity: binary_sensor
+    class: problem
+    category: diagnostic
+    dps:
+      - id: 10
+        type: bitfield
+        name: sensor
+        mapping:
+          - dps_val: 0
+            value: false
+          - value: true
+  - entity: lock
+    translation_key: child_lock
+    category: config
+    dps:
+      - id: 5
+        type: boolean
+        name: lock
+  - entity: light
+    name: Interior light
+    category: config
+    dps:
+      - id: 11
+        type: boolean
+        name: switch
+  - entity: select
+    name: Wine type preset
+    category: config
+    dps:
+      - id: 101
+        type: string
+        name: option
+        mapping:
+          - dps_val: "Red"
+            value: "Red Wine"
+          - dps_val: "White"
+            value: "White Wine"
+          - dps_val: "Champagne"
+            value: "Champagne"
